@@ -2,6 +2,7 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -26,6 +27,11 @@ public class Main {
         // wylosuj liczby do zbioru
         HashSet<Integer> zbiorLosowychLiczb = wylosujLiczbyDoZbioru(10, 0, 20);
         wypisz(zbiorLosowychLiczb);
+        System.out.println();
+
+        // wstaw liczby z klawiatury
+        ArrayList<Integer> listaLiczbZKlawiatury = wstawZKlawiatury(6);
+        wypisz(listaLiczbZKlawiatury);
 
     }
 
@@ -78,9 +84,18 @@ public class Main {
     private static HashSet<Integer> wylosujLiczbyDoZbioru(int ileLiczb, int poczatekZakresu, int koniecZakresu){
         HashSet<Integer> zbiorLiczbLosowych = new HashSet<>();
         Random random = new Random();
-        for (int i = 0; i < ileLiczb; i++) {
+        while(zbiorLiczbLosowych.size() < ileLiczb) {
             zbiorLiczbLosowych.add(random.nextInt(poczatekZakresu, koniecZakresu) + 1);
         }
         return zbiorLiczbLosowych;
+    }
+    private static ArrayList<Integer> wstawZKlawiatury(int ileliczb){
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Integer> wstawioneLiczby = new ArrayList();
+        for (int i = 0; i < ileliczb; i++) {
+            System.out.println("Podaj liczbę");
+            wstawioneLiczby.add(scanner.nextInt());
+        }
+        return wstawioneLiczby;
     }
 }
